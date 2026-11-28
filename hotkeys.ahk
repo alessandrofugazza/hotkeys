@@ -42,14 +42,17 @@ ChatGPT := "ahk_exe ChatGPT.exe"
 
 ; MyGui.Show()
 
+
 !F1:: {
     Send("{LWin Down}a{LWin Up}")
     sleep 100
     send("{Enter}")
 }
 
+
 #WheelDown:: {
-    WinActivate(ChatGPT)
+    if WinExist(ChatGPT)
+        WinActivate()
 }
 #WheelUp:: {
     WinActivate("MAIN " ChromeExe)

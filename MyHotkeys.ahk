@@ -26,13 +26,22 @@ ChatGPTExe := "ahk_exe ChatGPT.exe"
 ;     send("{Enter}")
 ; }
 
-#WheelDown:: {
-    ; WinActivate("ITA " ChromeExe)
-    WinActivate(ChatGPTExe)
+^!g:: {
+    if WinExist(ChatGPTExe)
+        WinActivate()
+}
 
+#WheelDown:: {
+    if WinExist(ChatGPTExe)
+        WinActivate()
 }
 #WheelUp:: {
     WinActivate("MAIN " ChromeExe)
+}
+
+^!h:: {
+    if WinExist("ahk_exe myWindowsApp.exe")
+        WinActivate()
 }
 
 
